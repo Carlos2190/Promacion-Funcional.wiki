@@ -45,7 +45,8 @@ val cuadradoAnonimo = (x: Int) => x * x
 def sra(nombre: String): String = "Sra. " + nombre
 def sr(nombre: String): String = "Sr. " + nombre
 
-// Función cabecera utilizando funciones anónimas
+//Funcion sin nombre:
+
 def cabecera(genero: String) = {
   val sra = (nombre: String) => "Sra. " + nombre
   val sr = (nombre: String) => "Sr. " + nombre
