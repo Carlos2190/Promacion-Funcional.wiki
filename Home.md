@@ -13,7 +13,12 @@ Se les llama "funciones sin nombre" o "funciones anónimas" porque, a diferencia
 
 #### Función:
 ```scala
+
 def suma (x: Int, y: Int): Int = x + y
+
+```scala
+
+val sumaAnonima = (x: Int, y: Int) => x + y
 
 
 
