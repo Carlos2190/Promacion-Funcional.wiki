@@ -53,3 +53,11 @@ def cabecera(genero: String) = {
 
   if (genero.equalsIgnoreCase("F")) sra else sr
 }
+
+```
+```scala
+
+def f1(n: Int) = (1 to n).sum
+
+// Función anónima
+val f1Anonima: Int => Int = (n: Int) => (1 to n).sum
