@@ -21,7 +21,7 @@ def suma (x: Int, y: Int): Int = x + y
 
 val sumaAnonima = (x: Int, y: Int) => x + y
 
-```
+```scala
 ///2
 
 def cuadrado (x: Int): Int = x * x
