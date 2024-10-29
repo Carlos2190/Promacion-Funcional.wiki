@@ -16,7 +16,7 @@ Se les llama "funciones sin nombre" o "funciones anónimas" porque, a diferencia
 
 def suma (x: Int, y: Int): Int = x + y
 
-Funcion sin nombre:
+//Funcion sin nombre:
 
 val sumaAnonima = (x: Int, y: Int) => x + y
 
