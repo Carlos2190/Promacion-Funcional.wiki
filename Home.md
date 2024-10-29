@@ -21,6 +21,7 @@ def suma (x: Int, y: Int): Int = x + y
 
 val sumaAnonima = (x: Int, y: Int) => x + y
 
+##### Función:
 ///2
 
 def cuadrado (x: Int): Int = x * x
@@ -36,9 +37,3 @@ def factorial (n : Int ) : Int = (1 to n).product
 //Funcion sin nombre:
 
 val factorialAnonimo: Int => Int = (n: Int) => (1 to n).product
-
-
-
-
-
-
