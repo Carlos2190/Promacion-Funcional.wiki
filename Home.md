@@ -38,3 +38,17 @@ def cuadrado (x: Int): Int = x * x
 //Funcion sin nombre:
 
 val cuadradoAnonimo = (x: Int) => x * x
+
+```
+```scala
+
+def sra(nombre: String): String = "Sra. " + nombre
+def sr(nombre: String): String = "Sr. " + nombre
+
+// Función cabecera utilizando funciones anónimas
+def cabecera(genero: String) = {
+  val sra = (nombre: String) => "Sra. " + nombre
+  val sr = (nombre: String) => "Sr. " + nombre
+
+  if (genero.equalsIgnoreCase("F")) sra else sr
+}
