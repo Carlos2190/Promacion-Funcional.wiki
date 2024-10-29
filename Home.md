@@ -14,19 +14,29 @@ Se les llama "funciones sin nombre" o "funciones anónimas" porque, a diferencia
 #### Función:
 ```scala
 
+///1
 def suma (x: Int, y: Int): Int = x + y
 
 //Funcion sin nombre:
 
 val sumaAnonima = (x: Int, y: Int) => x + y
 
-```scala
+///2
 
 def cuadrado (x: Int): Int = x * x
 
 //Funcion sin nombre:
 
 val cuadradoAnonimo = (x: Int) => x * x
+
+///3
+
+def factorial (n : Int ) : Int = (1 to n).product
+
+//Funcion sin nombre:
+
+val factorialAnonimo: Int => Int = (n: Int) => (1 to n).product
+
 
 
 
