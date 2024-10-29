@@ -12,6 +12,16 @@ Se les llama "funciones sin nombre" o "funciones anónimas" porque, a diferencia
 ### Ejemplos de Conversiones
 
 #### Función:
+
+```scala
+
+def factorial (n : Int ) : Int = (1 to n).product
+
+//Funcion sin nombre:
+
+val factorialAnonimo: Int => Int = (n: Int) => (1 to n).product
+
+```
 ```scala
 
 def suma (x: Int, y: Int): Int = x + y
@@ -28,12 +38,3 @@ def cuadrado (x: Int): Int = x * x
 //Funcion sin nombre:
 
 val cuadradoAnonimo = (x: Int) => x * x
-
-```
-```scala
-
-def factorial (n : Int ) : Int = (1 to n).product
-
-//Funcion sin nombre:
-
-val factorialAnonimo: Int => Int = (n: Int) => (1 to n).product
