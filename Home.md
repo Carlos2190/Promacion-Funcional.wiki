@@ -31,6 +31,9 @@ def cuadrado (x: Int): Int = x * x
 
 val cuadradoAnonimo = (x: Int) => x * x
 
+```
+```scala
+
 ///3
 
 def factorial (n : Int ) : Int = (1 to n).product
