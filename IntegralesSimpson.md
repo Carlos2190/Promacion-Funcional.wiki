@@ -6,7 +6,7 @@ Objetivos
 
 -Enviar una función como parámetro
 
-##Descripcion
+## Descripción
 
 La regla de Simpson 1/3 es un método de integración numérica que aproxima el valor de una integral definida utilizando una parábola para aproximar la función en un intervalo dado.  Requiere tres puntos igualmente espaciados: el límite inferior del intervalo, el límite superior y el punto medio.
 
