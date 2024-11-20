@@ -11,7 +11,7 @@ La fórmula para la regla de Simpson 1/3 es:
 
 ∫ab f(x) dx ≈ (b - a)/6 * [f(a) + 4f((a+b)/2) + f(b)]
 
-donde:
+Donde:
 
 a es el límite inferior de integración.
 b es el límite superior de integración.
