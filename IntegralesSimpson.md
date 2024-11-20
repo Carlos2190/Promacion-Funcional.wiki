@@ -16,7 +16,9 @@ La fórmula para la regla de Simpson 1/3 es:
 
 Donde:
 
-a es el límite inferior de integración.
-b es el límite superior de integración.
+a es el límite inferior de integración
+
+b es el límite superior de integración
+
 f(a), f((a+b)/2), y f(b) son los valores de la función en los tres puntos.
 
