@@ -1,6 +1,6 @@
 # Programación Funcional y Reactiva
 
-Objetivos
+**Objetivos**
 
 -Aplicar los conocimientos sobre funciones de orden superior
 
