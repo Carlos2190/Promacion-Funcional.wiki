@@ -20,5 +20,5 @@ a es el límite inferior de integración
 
 b es el límite superior de integración
 
-f(a), f((a+b)/2), y f(b) son los valores de la función en los tres puntos.
+(a+b)/2 es el punto medio
 
