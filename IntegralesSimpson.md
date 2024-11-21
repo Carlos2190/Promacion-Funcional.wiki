@@ -171,3 +171,5 @@ object IntegralesSimpson {
   }
 }
 ```
+![Descripción de la imagen](https://github.com/Carlos2190/Promacion-Funcional/blob/main/Captura%20de%20pantalla%202024-11-20%20223457.png)
+
