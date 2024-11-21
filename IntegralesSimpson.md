@@ -32,7 +32,9 @@ b es el límite superior de integración
 
 ### ¿El tipo de dato que devolverá la función integrarSimpson?
 
-La función integrarSimpson devolverá un valor de tipo Double.  Esto se especifica al final de la definición de la función: : Double
+La función integrarSimpson devolverá un valor de tipo Double
+
+Esto se especifica al final de la definición de la función: : Double
 
 ### ¿Cuáles son los parámetros que recibe la función? 
 
