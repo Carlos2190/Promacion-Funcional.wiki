@@ -46,6 +46,8 @@ a: Un valor de tipo Double que representa el límite inferior del intervalo de i
 
 b: Un valor de tipo Double que representa el límite superior del intervalo de integración.
 
+### Codigo en Scala
+
 ```scala
 object IntegralesSimpson {
 
