@@ -22,5 +22,24 @@ b es el límite superior de integración
 
 (a+b)/2 es el punto medio
 
-## FUNCION SIMPSON 1/ 3
+## Función Simpson 1/ 3
+```scala
 
+  def integrarSimpson(f: Double => Double, a: Double, b: Double): Double = {
+    ((b - a) / 6) * (f(a) + 4 * f((a + b) / 2) + f(b))
+  }
+```
+
+¿El tipo de dato que devolverá la función integrarSimpson?
+
+La función integrarSimpson devolverá un valor de tipo Double.  Esto se especifica al final de la definición de la función: : Double
+
+¿Cuáles son los parámetros que recibe la función? 
+
+La función integrarSimpson recibe tres parámetros:
+
+f: Una función anónima de tipo Double => Double. Esta función representa la función matemática que se integrará. Toma un argumento de tipo Double y retorna un Double.
+
+a: Un valor de tipo Double que representa el límite inferior del intervalo de integración.
+
+b: Un valor de tipo Double que representa el límite superior del intervalo de integración.
