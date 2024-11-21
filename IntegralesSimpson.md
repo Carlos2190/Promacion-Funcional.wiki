@@ -34,7 +34,7 @@ b es el límite superior de integración
 
 La función integrarSimpson devolverá un valor de tipo Double.  Esto se especifica al final de la definición de la función: : Double
 
-¿Cuáles son los parámetros que recibe la función? 
+### ¿Cuáles son los parámetros que recibe la función? 
 
 La función integrarSimpson recibe tres parámetros:
 
