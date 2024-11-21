@@ -22,3 +22,5 @@ b es el límite superior de integración
 
 (a+b)/2 es el punto medio
 
+## FUNCION SIMPSON 1/ 3
+
