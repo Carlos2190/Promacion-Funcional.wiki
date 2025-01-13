@@ -1,7 +1,9 @@
 # Programación Funcional y Reactiva
 
 **Objetivos**
-Análisis Exploratorio de Datos 
+
+**Análisis Exploratorio de Datos **
+
 Codigo:
 
 ```scala
