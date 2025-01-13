@@ -2,7 +2,7 @@
 
 **Objetivos**
 
-Resultados de estadística descriptiva
+Codigo:
 
 ```scala
 package ec.edu.utpl.prencencial.computacion.pfr.integrador
@@ -204,5 +204,6 @@ object Proyecto {
   }
 
 }
-´´´
+
+```
 
