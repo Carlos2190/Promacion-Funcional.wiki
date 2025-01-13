@@ -2,6 +2,8 @@
 
 **Análisis Exploratorio de Datos**
 
+**Numericos : max,avg,min,stdDev, mode**
+
 
 Codigo:
 
