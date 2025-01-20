@@ -244,6 +244,98 @@ object Proyecto_INT_DOUBLE {
 ```
 
 
+**STRING/BOOLEAN: Conteo de Frecuencias**
+
+
+Codigo:
+
+```scala
+
+
+package ec.edu.utpl.prencencial.computacion.pfr.integrador
+import com.github.tototoshi.csv.DefaultCSVFormat
+import com.github.tototoshi.csv.*
+import java.io.File
+
+object Proyecto_STRING_BOOLEAN {
+
+  @main
+  def genereted_2(): Unit = {
+    implicit object CSVFormat extends DefaultCSVFormat {
+      override val delimiter: Char = ';'
+    }
+
+    val filePath = "C:\\Users\\Usuario iTC\\Documents\\PROGRAMACION FUNCIONAL Y REACTIVA\\pi_movies_complete.csv"
+    val reader: CSVReader = CSVReader.open(new File(filePath))
+    val dataMap: List[Map[String, String]] = reader.allWithHeaders()
+    
+    //////////////////////////////////////////////////////////////////////////
+    println("1                         Adult_1")
+    //Indica si es para Adultow
+    val listAdult: List[String] = dataMap
+      .flatMap(row => row.get("adult"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(listAdult))
+    
+    //////////////////////////////////////////////////////////////////////////
+    println("3                        imdb_id Pelicula _1.2")
+    //imdb_id Pelicula
+    val list_imdb_id: List[String] = dataMap
+      .flatMap(row => row.get("imdb_id"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_imdb_id))
+
+    //////////////////////////////////////////////////////////////////////////
+    println("4                         Lenguaje Original_1.3")
+    //Lenguaje Original
+    val list_original_language: List[String] = dataMap
+      .flatMap(row => row.get("original_language"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_original_language))
+
+    //////////////////////////////////////////////////////////////////////////
+    println("8                         Pagina Web_1.4")
+    //URL Pagina Web
+    val listhomepage: List[String] = dataMap
+      .flatMap(row => row.get("homepage"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(listhomepage))
+
+    //////////////////////////////////////////////////////////////////////////
+    println("11                         Video Pelicula_1.5")
+    //Video Pelicula
+    val list_video: List[String] = dataMap
+      .flatMap(row => row.get("video"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_video))
+
+    //////////////////////////////////////////////////////////////////////////
+    println("12                        Fecha_6")
+    //Fecha
+    val list_release_date: List[String] = dataMap
+      .flatMap(row => row.get("release_date"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_release_date))
+  }
+  
+  //////////////////////////////////////////////////////////////////////////
+  //Conteo de Frecuencias
+  def contarFrecuencias(datos: List[String]): Map[String, Int] = {
+    datos
+      .groupBy(identity)
+      .map(entry => (entry._1, entry._2.length))
+  }
+
+}
+
+
+```
 
 
 
