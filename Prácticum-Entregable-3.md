@@ -11,12 +11,12 @@ Codigo:
 package ec.edu.utpl.prencencial.computacion.pfr.integrador
 import com.github.tototoshi.csv.DefaultCSVFormat
 import com.github.tototoshi.csv.*
-import java.io.File
 
-object Proyecto {
+import java.io.File
+object Proyecto_INT_DOUBLE {
 
   @main
-  def genereted(): Unit = {
+  def genereted_1(): Unit = {
     implicit object CSVFormat extends DefaultCSVFormat {
       override val delimiter: Char = ';'
     }
@@ -25,13 +25,14 @@ object Proyecto {
     val reader: CSVReader = CSVReader.open(new File(filePath))
     val dataMap: List[Map[String, String]] = reader.allWithHeaders()
 
-    println("                         PRESUPUESTO")
+    //////////////////////////////////////////////////////////////////////////
+    println("1                         PRESUPUESTO")
     //Presupuesto Pelicula
-    val budgets: List[Long] = dataMap
+    val budgets: List[Double] = dataMap
       .flatMap(row =>
         row.get("budget") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toLong).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -53,43 +54,72 @@ object Proyecto {
     print("MINIMO:")
     println(minA(budgets))
     
-
-    println("                         GANANCIA/INGRESOS")
-    //Ganancia Pelicula
-    val revenue : List[Long] = dataMap
+    //////////////////////////////////////////////////////////////////////////
+    println("2                         Popularidad")
+    //Popularidad
+    val popularity: List[Double] = dataMap
       .flatMap(row =>
-        row.get("revenue") // List[Option(String)]
+        row.get("popularity") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toLong).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
-    println(avgB(revenue ))
+    println(avgB(popularity))
 
     //Muestra de la Moda
     print("MODA:")
-    println(calcularModa(revenue ))
+    println(calcularModa(popularity))
 
     //Muestra de la Desviacion Estandar
     print("DESVIACION ESTANDAR:")
-    println(desviacionEstandar(revenue ))
+    println(desviacionEstandar(popularity))
 
     //Muestra de lo Maximo
     print("MAXIMO:")
-    println(maxA(revenue ))
+    println(maxA(popularity))
 
     //Muestra de lo Minimo
     print("MINIMO:")
-    println(minA(revenue ))
+    println(minA(popularity))
 
+    //////////////////////////////////////////////////////////////////////////
+    println("3                         GANANCIA/INGRESOS")
+    //Ganancia Pelicula
+    val revenue: List[Double] = dataMap
+      .flatMap(row =>
+        row.get("revenue") // List[Option(String)]
+          .flatMap(idgt => // List[String]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
 
-    println("                         DURACION PELICULA")
+    //Muestra del Promedio
+    print("PROMEDIO:")
+    println(avgB(revenue))
+
+    //Muestra de la Moda
+    print("MODA:")
+    println(calcularModa(revenue))
+
+    //Muestra de la Desviacion Estandar
+    print("DESVIACION ESTANDAR:")
+    println(desviacionEstandar(revenue))
+
+    //Muestra de lo Maximo
+    print("MAXIMO:")
+    println(maxA(revenue))
+
+    //Muestra de lo Minimo
+    print("MINIMO:")
+    println(minA(revenue))
+
+    //////////////////////////////////////////////////////////////////////////
+    println("4                         DURACION PELICULA")
     //Duracion Pelicula
-    val runtime: List[Long] = dataMap
+    val runtime: List[Double] = dataMap
       .flatMap(row =>
         row.get("runtime") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toLong).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -110,14 +140,15 @@ object Proyecto {
     //Muestra de lo Minimo
     print("MINIMO:")
     println(minA(runtime))
-
-    println("                         PROMEDIO VOTOS PELICULA")
+    
+    //////////////////////////////////////////////////////////////////////////
+    println("5                         PROMEDIO VOTOS PELICULA")
     //Promedio Votos Pelicula
-    val vote_average : List[Long] = dataMap
+    val vote_average: List[Double] = dataMap
       .flatMap(row =>
         row.get("vote_average") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toLong).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -139,13 +170,14 @@ object Proyecto {
     print("MINIMO:")
     println(minA(vote_average))
 
-    println("                         RECUENTO VOTOS PELICULA")
+    //////////////////////////////////////////////////////////////////////////
+    println("6                         RECUENTO VOTOS PELICULA")
     //Recuento Votos Pelicula
-    val vote_count: List[Long] = dataMap
+    val vote_count: List[Double] = dataMap
       .flatMap(row =>
         row.get("vote_average") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toLong).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -166,12 +198,12 @@ object Proyecto {
     //Muestra de lo Minimo
     print("MINIMO:")
     println(minA(vote_count))
-
-
   }
 
+
+  //////////////////////////////////////////////////////////////////////////
   //Promedio
-  def avgB(lista: List[Long]): Double = {
+  def avgB(lista: List[Double]): Double = {
     val sumCount: (Double, Int) = lista.filter(_ > 0).foldLeft((0.0, 0)) { (t2, currVal) =>
       (t2._1 + currVal.toDouble, t2._2 + 1)
     }
@@ -179,7 +211,7 @@ object Proyecto {
   }
 
   //Moda
-  def calcularModa(datos: List[Long]): List[Int] = {
+  def calcularModa(datos: List[Double]): List[Int] = {
 
     val frecuencias = datos.filter(_ > 0).groupBy(identity).map { case (k, v) => (k, v.size) }
     val maxFrecuencia = frecuencias.values.max
@@ -187,7 +219,7 @@ object Proyecto {
   }
 
   //Desviacion Estandar
-  def desviacionEstandar(datos: List[Long]): Double = {
+  def desviacionEstandar(datos: List[Double]): Double = {
     val sumCount = datos.filter(_ > 0).foldLeft((0.0, 0)) { (t2, currVal) =>
       (t2._1 + currVal.toDouble, t2._2 + 1)
     }
@@ -197,145 +229,17 @@ object Proyecto {
   }
 
   //Maximo
-  def maxA(datos: List[Long]): Int = {
+  def maxA(datos: List[Double]): Int = {
     datos.max.toInt
   }
 
   //Minimo
-  def minA(datos: List[Long]): Int = {
+  def minA(datos: List[Double]): Int = {
     datos.min.toInt
   }
 
 }
 
-```
-
-**Análisis Exploratorio de Datos**
-
-**String y Boolean : Conteo Frecuencias**
-
-Codigo:
-
-```scala
-
-package ec.edu.utpl.prencencial.computacion.pfr.integrador
-import com.github.tototoshi.csv.DefaultCSVFormat
-import com.github.tototoshi.csv.*
-import java.io.File
-
-object Proyecto_1 {
-
-  @main
-  def genereted_1(): Unit = {
-    implicit object CSVFormat extends DefaultCSVFormat {
-      override val delimiter: Char = ';'
-    }
-
-    val filePath = "C:\\Users\\Usuario iTC\\Documents\\PROGRAMACION FUNCIONAL Y REACTIVA\\pi_movies_complete.csv"
-    val reader: CSVReader = CSVReader.open(new File(filePath))
-    val dataMap: List[Map[String, String]] = reader.allWithHeaders()
-
-
-    println("                         Adulto")
-    //Indica si es para Adulto
-    val listAdult: List[String] = dataMap
-      .flatMap(row => row.get("adult"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(listAdult))
-
-    println("                         Pagina Web")
-    //URL Pagina Web
-    val listhomepage : List[String] = dataMap
-      .flatMap(row => row.get("homepage"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(listhomepage))
-
-    println("                         Identificador Pelicula")
-    //Identificador Pelicula
-    val listimdb_id : List[String] = dataMap
-      .flatMap(row => row.get("imdb_id"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(listimdb_id))
-
-    println("                         Lenguaje Original")
-    //Lenguaje Original
-    val list_original_language : List[String] = dataMap
-      .flatMap(row => row.get("original_language"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_original_language))
-
-    println("                         Titulo Original")
-    //Titulo Original
-    val list_original_title : List[String] = dataMap
-      .flatMap(row => row.get("original_title"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_original_title))
-
-    println("                         Resumen Pelicula")
-    //Resumen Pelicula
-    val list_overview : List[String] = dataMap
-      .flatMap(row => row.get("overview"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_overview))
-    
-    println("                         Estado de la pelicula")
-    //Estado de la pelicula
-    val list_status : List[String] = dataMap
-      .flatMap(row => row.get("status"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_status))
-
-    println("                         Slogan de la película  ")
-    //Slogan de la película
-    val list_tagline : List[String] = dataMap
-      .flatMap(row => row.get("tagline"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_tagline))
-
-    println("                         Título de la película  ")
-    //Título de la película
-    val list_title : List[String] = dataMap
-      .flatMap(row => row.get("title"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_title))
-
-    println("                         Video Pelicula")
-    //Video Pelicula
-    val list_video : List[String] = dataMap
-      .flatMap(row => row.get("video"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_video))
-
-    println("                         Palabras claves asociados a la película  ")
-    // Palabras claves asociados a la película
-    val list_keywords : List[String] = dataMap
-      .flatMap(row => row.get("keywords"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(list_keywords))
-
-
-  }
-
-  //Conteo de Frecuencias
-  def contarFrecuencias(datos: List[String]): Map[String, Int] = {
-    datos
-      .groupBy(identity)
-      .map(entry => (entry._1, entry._2.length))
-  }
-
-
-}
 
 ```
 
