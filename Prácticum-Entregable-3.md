@@ -322,6 +322,71 @@ object Proyecto_STRING_BOOLEAN {
 
     print("CONTEO DE FRECUENCIAS:")
     println(contarFrecuencias(list_release_date))
+
+    //////////////////////////////////////////////////////////////////////////
+
+    println("2                       id Pelicula")
+    //id Pelicula
+    val list_id: List[String] = dataMap
+      .flatMap(row => row.get("id"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_id))
+
+
+    //////////////////////////////////////////////////////////////////////////
+
+
+    println("5                         Titulo Original")
+    //Titulo Original
+    val list_original_title: List[String] = dataMap
+      .flatMap(row => row.get("original_title"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_original_title))
+
+
+    //////////////////////////////////////////////////////////////////////////
+
+
+    println("6                         Resumen Pelicula")
+    //Resumen Pelicula
+    val list_overview: List[String] = dataMap
+      .flatMap(row => row.get("overview"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_overview))
+
+    //////////////////////////////////////////////////////////////////////////
+
+    println("7                        poster_path Pelicula")
+    //poster_path Pelicula
+    val list_poster_path: List[String] = dataMap
+      .flatMap(row => row.get("poster_path"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_poster_path))
+
+    //////////////////////////////////////////////////////////////////////////
+
+    println("9                         Slogan de la película  ")
+    //Slogan de la película
+    val list_tagline: List[String] = dataMap
+      .flatMap(row => row.get("tagline"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_tagline))
+
+    //////////////////////////////////////////////////////////////////////////
+
+    println("10                         Título de la película  ")
+    //Título de la película
+    val list_title: List[String] = dataMap
+      .flatMap(row => row.get("title"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(list_title))
+
   }
   
   //////////////////////////////////////////////////////////////////////////
