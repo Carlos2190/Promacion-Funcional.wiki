@@ -288,15 +288,6 @@ object Proyecto_STRING_BOOLEAN {
     println(contarFrecuencias(list_original_language))
 
     //////////////////////////////////////////////////////////////////////////
-    println("8                         Pagina Web_1.4")
-    //URL Pagina Web
-    val listhomepage: List[String] = dataMap
-      .flatMap(row => row.get("homepage"))
-
-    print("CONTEO DE FRECUENCIAS:")
-    println(contarFrecuencias(listhomepage))
-
-    //////////////////////////////////////////////////////////////////////////
     println("11                         Video Pelicula_1.5")
     //Video Pelicula
     val list_video: List[String] = dataMap
