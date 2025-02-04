@@ -276,7 +276,7 @@ object Proyecto_STRING_BOOLEAN {
 
     print("CONTEO DE FRECUENCIAS:")
     println(contarFrecuencias(listAdult))
-    
+
 
     //////////////////////////////////////////////////////////////////////////
     println("4                         Lenguaje Original_1.3")
@@ -286,6 +286,7 @@ object Proyecto_STRING_BOOLEAN {
 
     print("CONTEO DE FRECUENCIAS:")
     println(contarFrecuencias(list_original_language))
+
 
     //////////////////////////////////////////////////////////////////////////
     println("11                         Video Pelicula_1.5")
@@ -304,6 +305,15 @@ object Proyecto_STRING_BOOLEAN {
 
     print("CONTEO DE FRECUENCIAS:")
     println(contarFrecuencias(list_release_date))
+
+    //////////////////////////////////////////////////////////////////////////
+    println("1                         status")
+    //Indica si es para Adultow
+    val liststatus: List[String] = dataMap
+      .flatMap(row => row.get("status"))
+
+    print("CONTEO DE FRECUENCIAS:")
+    println(contarFrecuencias(listAdult))
   }
   
   //////////////////////////////////////////////////////////////////////////
@@ -315,7 +325,6 @@ object Proyecto_STRING_BOOLEAN {
   }
 
 }
-
 
 
 ```
