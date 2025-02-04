@@ -1069,10 +1069,114 @@ object spoken_languages {
     println(s"Archivo SQL generado: $filePath")
   }
 }
+```
 
+**Belongs_to_collection**
 
+```scala
+import play.api.libs.json.{JsObject, Json}
+import com.github.tototoshi.csv._
+import java.io.{File, PrintWriter}
+import scala.util.{Failure, Success, Try}
 
+/**
+ * Objeto que extrae y limpia la información de la columna "belongs_to_collection" de un archivo CSV,
+ * y genera un archivo SQL con los datos válidos.
+ */
+object BelongsToCollectionExtractor {
+  @main def processjson2(): Unit = {
+    val Movies: String = "C:\\Users\\marti\\OneDrive\\Documentos\\Programacion Funcional y Reactiva\\pi_movies_complete.csv"
+    val filePath = "C:\\Users\\marti\\OneDrive\\Documentos\\Programacion Funcional y Reactiva\\belongs_to_collection.sql"
 
+    // Define el formato CSV con delimitador ';'
+    implicit object CSVFormatter extends DefaultCSVFormat {
+      override val delimiter: Char = ';'
+    }
+
+    // Abre el archivo CSV y lee su contenido en una lista de mapas
+    val reader = CSVReader.open(new File(Movies))
+    val dataMap: List[Map[String, String]] = reader.allWithHeaders()
+
+    /**
+     * Función que limpia y normaliza valores JSON defectuosos en la columna "belongs_to_collection".
+     *
+     * @param value String con el contenido JSON potencialmente defectuoso.
+     * @return String con el JSON corregido.
+     */
+    def cleanJson(value: String): String = {
+      value.replace("'", "\"") // Reemplaza comillas simples por dobles
+        .replace("None", "null") // Reemplaza "None" por "null"
+        .replace(", \"", ", =") // Cambia la estructura del JSON para eliminar errores
+        .replace("{\"", "{=")
+        .replace("\": \"", "=: =")
+        .replace("\": ", "=: ")
+        .replace("\", ", "=, ")
+        .replace("\"}", "=}")
+        .replace("\"", "") // Elimina comillas dobles
+        .replace("=", "\"") // Recupera las comillas dobles
+    }
+
+    /**
+     * Función que extrae y transforma los valores de "belongs_to_collection" en objetos JSON válidos.
+     *
+     * @param col Lista de strings con los valores de la columna.
+     * @return Tupla con la lista de resultados válidos, el número total de valores válidos y el número de inválidos.
+     */
+    def extractBelongsToCollection(col: List[String]): (List[(Int, String, String, String)], Int, Int) = {
+      var validCount = 0
+      var invalidCount = 0
+      val validResults = scala.collection.mutable.ListBuffer.empty[(Int, String, String, String)]
+
+      col.map(cleanJson).foreach { value =>
+        if (value.trim.isEmpty || value == "null" || value.matches("\\d+(\\.\\d+)?")) {
+          invalidCount += 1 // Incrementa el contador de inválidos
+        } else {
+          Try(Json.parse(value)) match {
+            case Success(jsvalue: JsObject) =>
+              validCount += 1 // Incrementa el contador de válidos
+              val jsObj = jsvalue.as[JsObject]
+              val id = (jsObj \ "id").asOpt[Int].getOrElse(-1)
+              val name = (jsObj \ "name").asOpt[String].getOrElse("")
+              val poster_path = (jsObj \ "poster_path").asOpt[String].getOrElse("")
+              val backdrop_path = (jsObj \ "backdrop_path").asOpt[String].getOrElse("")
+              if (id != -1) validResults += ((id, name, poster_path, backdrop_path))
+
+            case _ =>
+              invalidCount += 1
+              println(s"Error: Valor inválido - $value") // Muestra el valor inválido en la consola
+          }
+        }
+      }
+      (validResults.toList, validCount, invalidCount)
+    }
+
+    // Extrae los valores de la columna "belongs_to_collection" del dataset
+    val columnData: List[String] = dataMap.flatMap(_.get("belongs_to_collection"))
+    val (validResults, totalValidCount, invalidCount) = extractBelongsToCollection(columnData)
+
+    // Imprime los resultados
+    println("Entradas válidas extraídas:")
+    validResults.foreach(println)
+    println(s"\nNúmero de entradas válidas: $totalValidCount")
+    println(s"Número de entradas inválidas: $invalidCount")
+
+    // Genera el archivo SQL con los valores válidos
+    val writer = new PrintWriter(new File(filePath))
+    try {
+      validResults.foreach { case (id, name, poster_path, backdrop_path) =>
+        val sqlStatement =
+          s"INSERT INTO belongs_to_collection (id, name, poster_path, backdrop_path) VALUES ($id, '$name', '$poster_path', '$backdrop_path');"
+        writer.println(sqlStatement)
+      }
+    } finally {
+      writer.close()
+    }
+
+    println(s"Archivo SQL generado: $filePath")
+  }
+}
+
+```
 
 
 
