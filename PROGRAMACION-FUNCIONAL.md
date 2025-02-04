@@ -1127,7 +1127,7 @@ object BelongsToCollectionExtractor {
       val validResults = scala.collection.mutable.ListBuffer.empty[(Int, String, String, String)]
 
       col.map(cleanJson).foreach { value =>
-        if (value.trim.isEmpty || value == "null" || value.matches("\\d+(\\.\\d+)?")) {
+        if (value.trim.isEmpty || value == "null" ) {
           invalidCount += 1 // Incrementa el contador de inválidos
         } else {
           Try(Json.parse(value)) match {
