@@ -1074,14 +1074,15 @@ object spoken_languages {
 **Belongs_to_collection**
 
 ```scala
+// importamos las librerias 
 import play.api.libs.json.{JsObject, Json}
 import com.github.tototoshi.csv._
 import java.io.{File, PrintWriter}
 import scala.util.{Failure, Success, Try}
 
-/**
- * Objeto que extrae y limpia la información de la columna "belongs_to_collection" de un archivo CSV,
- * y genera un archivo SQL con los datos válidos.
+/*
+  Objeto que extrae y limpia la información de la columna "belongs_to_collection" de un archivo CSV,
+  y genera un archivo SQL con los datos válidos.
  */
 object BelongsToCollectionExtractor {
   @main def processjson2(): Unit = {
@@ -1097,11 +1098,10 @@ object BelongsToCollectionExtractor {
     val reader = CSVReader.open(new File(Movies))
     val dataMap: List[Map[String, String]] = reader.allWithHeaders()
 
-    /**
-     * Función que limpia y normaliza valores JSON defectuosos en la columna "belongs_to_collection".
-     *
-     * @param value String con el contenido JSON potencialmente defectuoso.
-     * @return String con el JSON corregido.
+    /*
+      Función que limpia y normaliza valores JSON defectuosos en la columna "belongs_to_collection".
+      value String con el contenido JSON potencialmente defectuoso.
+      String con el JSON corregido.
      */
     def cleanJson(value: String): String = {
       value.replace("'", "\"") // Reemplaza comillas simples por dobles
@@ -1116,11 +1116,10 @@ object BelongsToCollectionExtractor {
         .replace("=", "\"") // Recupera las comillas dobles
     }
 
-    /**
-     * Función que extrae y transforma los valores de "belongs_to_collection" en objetos JSON válidos.
-     *
-     * @param col Lista de strings con los valores de la columna.
-     * @return Tupla con la lista de resultados válidos, el número total de valores válidos y el número de inválidos.
+    /*
+      Función que extrae y transforma los valores de "belongs_to_collection" en objetos JSON válidos.
+       col Lista de strings con los valores de la columna.
+       Tupla con la lista de resultados válidos, el número total de valores válidos y el número de inválidos.
      */
     def extractBelongsToCollection(col: List[String]): (List[(Int, String, String, String)], Int, Int) = {
       var validCount = 0
