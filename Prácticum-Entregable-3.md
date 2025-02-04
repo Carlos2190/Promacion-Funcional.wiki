@@ -32,7 +32,7 @@ object Proyecto_INT_DOUBLE {
       .flatMap(row =>
         row.get("budget") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Double)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -61,7 +61,7 @@ object Proyecto_INT_DOUBLE {
       .flatMap(row =>
         row.get("popularity") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Double)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -90,7 +90,7 @@ object Proyecto_INT_DOUBLE {
       .flatMap(row =>
         row.get("revenue") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Double)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -115,11 +115,11 @@ object Proyecto_INT_DOUBLE {
     //////////////////////////////////////////////////////////////////////////
     println("4                         DURACION PELICULA")
     //Duracion Pelicula
-    val runtime: List[Double] = dataMap
+    val runtime: List[Long] = dataMap
       .flatMap(row =>
         row.get("runtime") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toLong).toOption)) // List[Option(Long)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -148,7 +148,7 @@ object Proyecto_INT_DOUBLE {
       .flatMap(row =>
         row.get("vote_average") // List[Option(String)]
           .flatMap(idgt => // List[String]
-            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Long)]
+            scala.util.Try(idgt.toDouble).toOption)) // List[Option(Double)]
 
     //Muestra del Promedio
     print("PROMEDIO:")
@@ -173,7 +173,7 @@ object Proyecto_INT_DOUBLE {
     //////////////////////////////////////////////////////////////////////////
     println("6                         RECUENTO VOTOS PELICULA")
     //Recuento Votos Pelicula
-    val vote_count: List[Double] = dataMap
+    val vote_count: List[Long] = dataMap
       .flatMap(row =>
         row.get("vote_average") // List[Option(String)]
           .flatMap(idgt => // List[String]
